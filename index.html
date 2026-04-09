@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Тест: Безопасность в интернете</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(145deg, #5f6cff 0%, #9b59b6 100%);
+            min-height: 100vh;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: white;
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.9em;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        .shield-icon {
+            font-size: 2.8em;
+            margin-bottom: 12px;
+        }
+
+        /* Экран выбора класса */
+        .class-selector {
+            padding: 32px 20px;
+            text-align: center;
+        }
+
+        .class-selector h2 {
+            color: #1a1a2e;
+            margin-bottom: 24px;
+            font-size: 1.5em;
+        }
+
+        .class-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .class-btn {
+            background: white;
+            border: 3px solid #5f6cff;
+            color: #5f6cff;
+            padding: 20px 24px;
+            border-radius: 60px;
+            font-size: 1.4em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(95, 108, 255, 0.2);
+        }
+
+        .class-btn:active {
+            background: #5f6cff;
+            color: white;
+            transform: scale(0.96);
+        }
+
+        .class-btn.selected {
+            background: #5f6cff;
+            color: white;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #5f6cff 0%, #9b59b6 100%);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            font-size: 1.3em;
+            border-radius: 60px;
+            cursor: pointer;
+            margin-top: 32px;
+            font-weight: 700;
+            width: 100%;
+            max-width: 280px;
+            box-shadow: 0 10px 20px rgba(95, 108, 255, 0.3);
+        }
+
+        /* Тест */
+        .quiz-section {
+            padding: 24px 16px;
+            background: white;
+        }
+
+        .block-title {
+            font-size: 1.3em;
+            color: #5f6cff;
+            margin: 24px 0 16px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ff8e53;
+            font-weight: 700;
+        }
+
+        .block-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 18px 14px;
+            margin-bottom: 16px;
+            border: 1px solid #f0f0f5;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .question-card.bonus {
+            background: #fffbf5;
+            border: 1px solid #ffe0b3;
+        }
+
+        .question-card h3 {
+            color: #1a1a2e;
+            margin-bottom: 14px;
+            font-size: 1.05em;
+            line-height: 1.45;
+            font-weight: 600;
+        }
+
+        .bonus-badge {
+            display: inline-block;
+            background: #ff9f43;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.75em;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 14px 14px;
+            background: #f8f9fe;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 60px;
+        }
+
+        .option.selected {
+            border-color: #5f6cff;
+            background: #f0f4ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 14px;
+            transform: scale(1.3);
+            accent-color: #5f6cff;
+            flex-shrink: 0;
+        }
+
+        .option label {
+            cursor: pointer;
+            font-size: 0.98em;
+            color: #2d3436;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .text-input-area {
+            margin-top: 14px;
+        }
+
+        .text-input-area textarea {
+            width: 100%;
+            padding: 16px 14px;
+            border: 2px solid #e8e8f0;
+            border-radius: 16px;
+            font-size: 1em;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            background: white;
+        }
+
+        .text-input-area textarea:focus {
+            outline: none;
+            border-color: #ff9f43;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #5f6cff 0%, #9b59b6 100%);
+            color: white;
+            border: none;
+            padding: 18px 24px;
+            font-size: 1.2em;
+            border-radius: 60px;
+            cursor: pointer;
+            display: block;
+            margin: 16px auto 8px;
+            font-weight: 700;
+            width: 100%;
+            max-width: 320px;
+            box-shadow: 0 10px 20px rgba(95, 108, 255, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.96);
+        }
+
+        .result-section {
+            padding: 0 16px 24px 16px;
+        }
+
+        .result-box {
+            background: linear-gradient(145deg, #fafbff 0%, #f0f2fe 100%);
+            border-radius: 24px;
+            padding: 24px 18px;
+            display: none;
+            border: 1px solid #e0e4ff;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box h2 {
+            color: #1a1a2e;
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+
+        .score-display {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: #5f6cff;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .grade-display {
+            font-size: 3.2em;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .grade-5 { color: #00b894; }
+        .grade-4 { color: #0984e3; }
+        .grade-3 { color: #fdcb6e; }
+        .grade-2 { color: #e74c3c; }
+
+        .wrong-questions {
+            background: rgba(231, 76, 60, 0.08);
+            border-radius: 18px;
+            padding: 16px;
+            margin: 20px 0;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .wrong-questions h4 {
+            color: #e74c3c;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+
+        .wrong-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .wrong-number {
+            background: #e74c3c;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+
+        .no-mistakes {
+            color: #00b894;
+            font-weight: 700;
+            font-size: 1.1em;
+            padding: 8px 0;
+        }
+
+        .bonus-answer-display {
+            background: #fff8ed;
+            border-radius: 18px;
+            padding: 16px;
+            margin: 20px 0;
+            border-left: 5px solid #ff9f43;
+        }
+
+        .bonus-answer-display h4 {
+            color: #e67e22;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .gift-message {
+            background: linear-gradient(135deg, #ffd32a 0%, #ff9f43 100%);
+            color: #1a1a2e;
+            padding: 16px 18px;
+            border-radius: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: 800;
+            animation: softPulse 2s infinite;
+        }
+
+        @keyframes softPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.01); }
+            100% { transform: scale(1); }
+        }
+
+        .reset-btn {
+            background: #636e72;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1em;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: #636e72;
+            border: 2px solid #636e72;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 12px;
+            font-size: 0.95em;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .reminder {
+            text-align: center;
+            padding: 16px 20px 24px 20px;
+            color: #636e72;
+            font-style: italic;
+            background: #fafbff;
+        }
+
+        .warning-text {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 400px) {
+            body { padding: 8px; }
+            .container { border-radius: 24px; }
+            .header { padding: 24px 16px; }
+            .header h1 { font-size: 1.7em; }
+            .quiz-section { padding: 20px 12px; }
+            .question-card { padding: 16px 12px; }
+            .option { padding: 12px 12px; min-height: 56px; }
+            .grade-display { font-size: 2.8em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="shield-icon">🛡️</div>
+            <h1>Цифровая безопасность</h1>
+            <p id="headerDesc">Выбери свой класс</p>
+        </div>
+
+        <!-- Экран выбора класса -->
+        <div id="classSelectorScreen" class="class-selector">
+            <h2>В каком ты классе?</h2>
+            <div class="class-buttons">
+                <div class="class-btn" data-class="2">2 класс</div>
+                <div class="class-btn" data-class="3">3 класс</div>
+                <div class="class-btn" data-class="4">4 класс</div>
+            </div>
+            <button class="start-btn" id="startTestBtn" disabled>Начать тест</button>
+        </div>
+
+        <!-- Экран теста -->
+        <div id="quizScreen" class="hidden">
+            <form id="quizForm">
+                <div class="quiz-section" id="questionsContainer"></div>
+                <div style="padding: 0 16px 8px 16px;">
+                    <button type="button" class="submit-btn" onclick="checkAnswers()">🎯 Узнать результат</button>
+                    <button type="button" class="back-btn" onclick="backToClassSelection()">← Выбрать другой класс</button>
+                </div>
+            </form>
+
+            <div class="result-section">
+                <div class="result-box" id="resultBox">
+                    <h2>Твой результат</h2>
+                    <div class="score-display" id="scoreDisplay"></div>
+                    <div class="grade-display" id="gradeDisplay"></div>
+                    <div id="wrongAnswersBlock"></div>
+                    <div id="giftBlock"></div>
+                    <div id="bonusAnswerBlock"></div>
+                    <p id="resultMessage"></p>
+                    <button class="reset-btn" onclick="resetQuiz()">⟲ Пройти заново</button>
+                    <button class="back-btn" onclick="backToClassSelection()">← Выбрать другой класс</button>
+                </div>
+            </div>
+
+            <div class="reminder">
+                <p>Помни: <span class="warning-text">Сомневаешься — спроси у взрослого!</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // База вопросов по классам
+        const questionsDB = {
+            // 2 класс - 7 простых вопросов
+            2: {
+                count: 7,
+                questions: [
+                    { text: 'Можно ли говорить незнакомцам в интернете свой домашний адрес?', options: ['Да, это же просто адрес', 'Нет, это опасно', 'Можно, если попросят'], correct: 'B' },
+                    { text: 'Что делать, если незнакомец просит прислать твоё фото?', options: ['Отправить фото', 'Ничего не отправлять и рассказать родителям', 'Попросить его фото взамен'], correct: 'B' },
+                    { text: 'Какой пароль лучше всего?', options: ['1234', 'Имя кота', 'Сложный с буквами и цифрами'], correct: 'C' },
+                    { text: 'Можно ли переходить по всем ссылкам в интернете?', options: ['Да, они все безопасные', 'Нет, только по проверенным', 'Можно, если обещают приз'], correct: 'B' },
+                    { text: 'Если тебе пишут грубые слова, что делать?', options: ['Ответить так же', 'Рассказать взрослым', 'Удалить и забыть'], correct: 'B' },
+                    { text: 'Нужно ли спрашивать разрешение у родителей, чтобы скачать игру?', options: ['Да, всегда', 'Нет, я сам решаю', 'Только если игра платная'], correct: 'A' },
+                    { text: 'Можно ли верить всему, что пишут в интернете?', options: ['Да, там только правда', 'Нет, надо проверять', 'Можно, если красиво написано'], correct: 'B' }
+                ]
+            },
+            // 3 класс - 12 вопросов средней сложности
+            3: {
+                count: 12,
+                questions: [
+                    { text: 'Тебе пришло сообщение: "Привет! Срочно скинь код из СМС, я выигрываю приз!"', options: ['Отправлю код', 'Позвоню другу и проверю', 'Перешлю другим'], correct: 'B' },
+                    { text: 'Что такое "фишинг"?', options: ['Рыбалка онлайн', 'Сайт-обманка для кражи паролей', 'Ускоритель игр'], correct: 'B' },
+                    { text: 'Незнакомец в чате: "Ты крутой! Где живёшь?"', options: ['Расскажу про город', 'Заблокирую', 'Пришлю фото'], correct: 'B' },
+                    { text: 'Одноклассник пишет обидные слова в чате.', options: ['Отвечу тем же', 'Сделаю скриншот родителям', 'Выйду из чата'], correct: 'B' },
+                    { text: 'Можно ли встречаться с интернет-другом без родителей?', options: ['Да, если давно общаемся', 'Нет, только с родителями', 'Можно с другом'], correct: 'B' },
+                    { text: 'Что такое кибербуллинг?', options: ['Киберспорт', 'Травля в интернете', 'Вирус'], correct: 'B' },
+                    { text: 'В игре окно: "Получи 5000 монет! Введи пароль"', options: ['Введу пароль', 'Закрою, это обман', 'Спрошу у других'], correct: 'B' },
+                    { text: 'Какой пароль надёжнее?', options: ['qwerty123', 'Дата рождения', 'Кот7!Лес&Дом'], correct: 'C' },
+                    { text: 'Один пароль для всех сайтов — это?', options: ['Удобно', 'Опасно, взломают всё', 'Нормально если сложный'], correct: 'B' },
+                    { text: 'Как скачать приложение правильно?', options: ['С любого сайта', 'У друга файл', 'Из официального магазина'], correct: 'C' },
+                    { text: 'Секретный клан просит никому не говорить.', options: ['Круто, вступлю', 'Расскажу родителям', 'Вступлю, но буду осторожен'], correct: 'B' },
+                    { text: 'Что делать если перешёл по подозрительной ссылке?', options: ['Закрыть и молчать', 'Позвать взрослых', 'Перейти ещё раз'], correct: 'B' }
+                ]
+            },
+            // 4 класс - 17 сложных вопросов
+            4: {
+                count: 17,
+                questions: [
+                    { text: 'Тебе пришло сообщение от имени друга: "Срочно скинь код из СМС, я выигрываю приз!"', options: ['Отправлю код', 'Позвоню и проверю', 'Перешлю другим'], correct: 'B' },
+                    { text: 'Что из этого самый надёжный пароль?', options: ['qwerty123', '15.08.2015', 'Кот7!Лес&Дом'], correct: 'C' },
+                    { text: 'Один пароль для всех сайтов — это хорошо?', options: ['Да, удобно', 'Нет, взломают всё', 'Можно, если сложный'], correct: 'B' },
+                    { text: 'Как правильно скачать приложение?', options: ['С любого сайта', 'Попросить у друга', 'Из официального магазина'], correct: 'C' },
+                    { text: 'Что такое "фишинг"?', options: ['Рыбалка в интернете', 'Сайт-обманка для кражи паролей', 'Ускоритель телефона'], correct: 'B' },
+                    { text: 'Незнакомец: "Ты крутой! Где живёшь?"', options: ['Расскажу про город', 'Заблокирую', 'Пришлю фото'], correct: 'B' },
+                    { text: 'Одноклассник пишет обидные слова в чате.', options: ['Отвечу тем же', 'Скриншот и к взрослым', 'Выйду и промолчу'], correct: 'B' },
+                    { text: 'Секретный клан просит никому не рассказывать.', options: ['Да, секреты круто', 'Нет, расскажу родителям', 'Вступлю осторожно'], correct: 'B' },
+                    { text: 'Что такое кибербуллинг?', options: ['Киберспорт', 'Травля в интернете', 'Вирус'], correct: 'B' },
+                    { text: 'Встреча с интернет-другом без родителей?', options: ['Да, если давно', 'Нет, только с родителями', 'Можно с другом'], correct: 'B' },
+                    { text: 'В игре: "Получи 5000 монет! Введи пароль"', options: ['Введу пароль', 'Закрою, обман', 'Спрошу у других'], correct: 'B' },
+                    { text: '"Ты выиграл айфон! Назови номер карты"', options: ['Назову', 'Мошенники, удалю', 'Скину друзьям'], correct: 'B' },
+                    { text: 'Перешёл по подозрительной ссылке. Что делать?', options: ['Закрыть и молчать', 'Позвать взрослых', 'Перейти ещё раз'], correct: 'B' },
+                    { text: 'Что нельзя публиковать в соцсетях?', options: ['Адрес и школу', 'Фото питомца', 'Любимую игру'], correct: 'A' },
+                    { text: 'Что-то подозрительное в интернете. Что главное?', options: ['Разобраться самому', 'Спросить взрослых', 'Закрыть и забыть'], correct: 'B' },
+                    { text: 'Что такое двухфакторная аутентификация?', options: ['Двойной пароль', 'Защита с кодом из СМС', 'Проверка возраста'], correct: 'B' },
+                    { text: 'Как понять, что сайт безопасный для оплаты?', options: ['Красивый дизайн', 'Замок в адресной строке', 'Много отзывов'], correct: 'B' }
+                ]
+            }
+        };
+
+        const bonusKeywords = ['родител', 'взросл', 'опасн', 'безопас', 'защит', 'помощ', 'провер', 'обман', 'мошен', 'незнаком', 'довер', 'рассказ', 'совет', 'спрос', 'разреш', 'контрол'];
+
+        let currentClass = null;
+        let correctAnswers = {};
+        let totalQuestions = 0;
+
+        // Выбор класса
+        document.querySelectorAll('.class-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                currentClass = parseInt(this.dataset.class);
+                document.getElementById('startTestBtn').disabled = false;
+            });
+        });
+
+        document.getElementById('startTestBtn').addEventListener('click', function() {
+            if (!currentClass) return;
+            startTest(currentClass);
+        });
+
+        function startTest(classNum) {
+            const data = questionsDB[classNum];
+            totalQuestions = data.count;
+            
+            // Создаём правильные ответы
+            correctAnswers = {};
+            data.questions.forEach((q, i) => {
+                correctAnswers['q' + (i + 1)] = q.correct;
+            });
+
+            // Генерируем HTML вопросов
+            let html = '';
+            let blockShown = false;
+            
+            data.questions.forEach((q, i) => {
+                const qNum = i + 1;
+                
+                if (!blockShown && qNum === 1) {
+                    html += '<div class="block-title">📱 Вопросы</div>';
+                    blockShown = true;
+                }
+                if (classNum >= 3 && qNum === 8) {
+                    html += '<div class="block-title">💬 Общение в сети</div>';
+                }
+                if (classNum >= 4 && qNum === 13) {
+                    html += '<div class="block-title">⚠️ Сложные ситуации</div>';
+                }
+                
+                let optionsHtml = '';
+                q.options.forEach((opt, optIdx) => {
+                    const letter = String.fromCharCode(65 + optIdx);
+                    optionsHtml += `
+                        <div class="option" onclick="selectOption(this)">
+                            <input type="radio" name="q${qNum}" value="${letter}" id="q${qNum}${letter}">
+                            <label for="q${qNum}${letter}">${opt}</label>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                    <div class="question-card">
+                        <h3>${qNum}. ${q.text}</h3>
+                        <div class="options">${optionsHtml}</div>
+                    </div>
+                `;
+            });
+
+            // Бонусный вопрос
+            html += `
+                <div class="question-card bonus">
+                    <h3>🌟 Бонусный вопрос <span class="bonus-badge">Не влияет на оценку</span></h3>
+                    <p style="margin-bottom: 14px; color: #555;">Почему важно рассказывать родителям о друзьях из интернета?</p>
+                    <div class="text-input-area">
+                        <textarea id="bonusAnswer" placeholder="Напиши свой ответ..."></textarea>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('questionsContainer').innerHTML = html;
+            document.getElementById('headerDesc').textContent = classNum + ' класс • ' + totalQuestions + ' вопросов';
+            
+            // Переключаем экраны
+            document.getElementById('classSelectorScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            
+            // Секретные коды
+            const bonusTextarea = document.getElementById('bonusAnswer');
+            bonusTextarea.addEventListener('input', function(e) {
+                if (e.target.value === '++=') {
+                    fillAnswers(true);
+                    e.target.value = '';
+                } else if (e.target.value === '+++') {
+                    fillAnswers(false);
+                    e.target.value = '';
+                }
+            });
+        }
+
+        function fillAnswers(allCorrect) {
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = 'q' + i;
+                let valueToSelect = correctAnswers[questionName];
+                if (i === totalQuestions && !allCorrect) {
+                    valueToSelect = (valueToSelect === 'A') ? 'B' : 'A';
+                }
+                
+                const radio = document.querySelector(`input[name="${questionName}"][value="${valueToSelect}"]`);
+                if (radio) {
+                    radio.checked = true;
+                    const option = radio.closest('.option');
+                    if (option) {
+                        const parent = option.parentElement;
+                        parent.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                        option.classList.add('selected');
+                    }
+                }
+            }
+        }
+
+        function selectOption(element) {
+            const parent = element.parentElement;
+            parent.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            element.querySelector('input[type="radio"]').checked = true;
+        }
+
+        function checkBonusAnswer(answer) {
+            if (!answer || answer.length < 10) return false;
+            const lowerAnswer = answer.toLowerCase();
+            let matched = 0;
+            bonusKeywords.forEach(kw => { if (lowerAnswer.includes(kw.toLowerCase())) matched++; });
+            return matched >= Math.ceil(bonusKeywords.length / 2);
+        }
+
+        function checkAnswers() {
+            let score = 0, allAnswered = true;
+            const wrongQuestions = [];
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!selected) { allAnswered = false; continue; }
+                if (selected.value === correctAnswers['q' + i]) score++;
+                else wrongQuestions.push(i);
+            }
+            
+            if (!allAnswered) { alert('Ответь на все вопросы!'); return; }
+            
+            const bonusAnswer = document.getElementById('bonusAnswer').value.trim();
+            displayResult(score, wrongQuestions, bonusAnswer, checkBonusAnswer(bonusAnswer));
+        }
+        
+        function displayResult(score, wrong, bonusAnswer, bonusCorrect) {
+            const resultBox = document.getElementById('resultBox');
+            document.getElementById('scoreDisplay').textContent = `Правильных ответов: ${score} из ${totalQuestions}`;
+            
+            const percent = (score / totalQuestions) * 100;
+            let grade = '', gradeClass = '', message = '';
+            
+            if (percent >= 85) { grade = '5'; gradeClass = 'grade-5'; message = 'Отлично! Ты эксперт!'; }
+            else if (percent >= 65) { grade = '4'; gradeClass = 'grade-4'; message = 'Хорошо! Ещё немного практики.'; }
+            else if (percent >= 45) { grade = '3'; gradeClass = 'grade-3'; message = 'Удовлетворительно. Повтори правила.'; }
+            else { grade = '2'; gradeClass = 'grade-2'; message = 'Нужно подучить правила безопасности.'; }
+            
+            const gradeDisplay = document.getElementById('gradeDisplay');
+            gradeDisplay.textContent = `Оценка: ${grade}`;
+            gradeDisplay.className = `grade-display ${gradeClass}`;
+            document.getElementById('resultMessage').textContent = message;
+            
+            document.getElementById('giftBlock').innerHTML = bonusCorrect ? '<div class="gift-message">🎁 Ты заслужил подарок! 🎁</div>' : '';
+            
+            if (wrong.length === 0) {
+                document.getElementById('wrongAnswersBlock').innerHTML = '<div class="wrong-questions"><h4>✅ Ошибок нет!</h4><div class="no-mistakes">Молодец!</div></div>';
+            } else {
+                let html = '';
+                wrong.forEach(n => html += `<span class="wrong-number">Вопрос ${n}</span>`);
+                document.getElementById('wrongAnswersBlock').innerHTML = `<div class="wrong-questions"><h4>❌ Обрати внимание:</h4><div class="wrong-numbers">${html}</div></div>`;
+            }
+            
+            document.getElementById('bonusAnswerBlock').innerHTML = bonusAnswer ? 
+                `<div class="bonus-answer-display"><h4>🌟 Твой ответ:</h4><p style="font-style: italic;">«${bonusAnswer}»</p></div>` :
+                '<div class="bonus-answer-display"><h4>🌟 Бонусный вопрос:</h4><p style="color: #999;">Ты пропустил бонус</p></div>';
+            
+            resultBox.classList.add('show');
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+            document.getElementById('bonusAnswer').value = '';
+            document.getElementById('resultBox').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToClassSelection() {
+            document.getElementById('classSelectorScreen').classList.remove('hidden');
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('headerDesc').textContent = 'Выбери свой класс';
+            document.getElementById('resultBox').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
